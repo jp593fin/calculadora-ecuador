@@ -37,7 +37,7 @@ button{cursor:pointer}
 h1{font-size:clamp(32px,4.4vw,52px);line-height:1.08;letter-spacing:-.03em}
 .lead{font-size:18px;line-height:1.55;color:#44423d}
 .intro{display:flex;flex-direction:column;gap:12px}
-.cols{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.cols{display:flex;flex-wrap:wrap;gap:24px;align-items:stretch}
 .panel{flex:1 1 300px;max-width:100%;background:#F6F4EF;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:20px}
 .field{display:flex;flex-direction:column;gap:8px}
 .lbl{display:flex;justify-content:space-between;font-size:14px;font-weight:600}
@@ -48,7 +48,8 @@ h1{font-size:clamp(32px,4.4vw,52px);line-height:1.08;letter-spacing:-.03em}
 .chip[aria-pressed=true]{border:2px solid #F5C518;background:#F5C518}
 #p2p{width:100%;height:44px;accent-color:#F5C518}
 .out{flex:2 1 560px;min-width:0;display:flex;flex-direction:column;gap:16px}
-.cards{display:flex;flex-wrap:wrap;gap:16px;align-items:stretch}
+.cards{display:flex;flex-wrap:wrap;gap:16px;align-items:stretch;flex:1}
+.notes{display:flex;flex-direction:column;gap:16px}
 .card{flex:1 1 280px;min-width:0;border:1px solid #E8E4DE;border-radius:14px;padding:24px;display:flex;flex-direction:column}
 .card.usdc{border:2px solid #F5C518;background:#FFFDF4}
 .card h2{font-size:16px}
@@ -154,10 +155,12 @@ addEventListener('pageshow',function(){var n=performance.getEntriesByType('navig
         </div>
       </div>
       <div class="verdict" id="verdict" aria-live="polite"></div>
-      <div class="note"><strong>ISD y moneda digital: no está definido.</strong> Si el SRI lo aplicara a este envío, la vía USDC costaría <strong id="usdc-isd" style="white-space:nowrap"></strong> en total. Confírmalo con un tributarista.</div>
-      <div class="note"><strong>¿Y los brokers donde no te cobran ISD?</strong> Algunos permiten depositar con tarjeta o con una pasarela de pago, y no ves ningún cargo. Que no te lo retengan no significa que no lo debas. En transferencias está exento hasta <span id="ex2"></span> por quincena desde 2027. Para tarjetas hay un cupo de $5,188.26 al año, pero el reglamento define consumo como pago de bienes o servicios y no menciona los depósitos a un broker: confírmalo antes de contar con ese cupo. La responsabilidad de declarar es tuya, no del broker.</div>
       <div class="help" id="over" hidden>IBKR admite hasta $25,000 por día en este método.</div>
     </div>
+  </div>
+  <div class="notes">
+      <div class="note"><strong>ISD y moneda digital: no está definido.</strong> Si el SRI lo aplicara a este envío, la vía USDC costaría <strong id="usdc-isd" style="white-space:nowrap"></strong> en total. Confírmalo con un tributarista.</div>
+      <div class="note"><strong>¿Y los brokers donde no te cobran ISD?</strong> Algunos permiten depositar con tarjeta o con una pasarela de pago, y no ves ningún cargo. Que no te lo retengan no significa que no lo debas. En transferencias está exento hasta <span id="ex2"></span> por quincena desde 2027. Para tarjetas hay un cupo de $5,188.26 al año, pero el reglamento define consumo como pago de bienes o servicios y no menciona los depósitos a un broker: confírmalo antes de contar con ese cupo. La responsabilidad de declarar es tuya, no del broker.</div>
   </div>
   <div class="facts">
     <div><b>Antes de enviar</b>El depósito en USDC no se puede retirar durante 30 días hábiles. Es solo para cuentas individuales en países habilitados.</div>
