@@ -4,48 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Calculadora del Inversor Ecuatoriano · Juan Votruba | Inversiones</title>
-<meta name="description" content="Calcula el costo real de entrar al mercado americano desde Ecuador: ISD, comisión bancaria y en cuántos meses lo recuperas.">
+<meta name="description" content="Compara cuánto cuesta fondear Interactive Brokers desde Ecuador: transferencia bancaria o moneda digital (USDC), con ISD.">
 <link rel="icon" href="avatar.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --sf: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", Inter, "Helvetica Neue", Arial, sans-serif;
-    --bg:        #F6F4EF;
-    --bg2:       #F4F2EE;
-    --bg3:       #E4E1DC;
-    --surface:   #FFFFFF;
-    --surface2:  #FAF9F7;
-    --text:      #0D0B08;
-    --text2:     #4a453d;
-    --text3:     #756D64;   /* beige base V14 */
-    --yellow:    #F5C518;
-    --yellow-bg: rgba(245,197,24,0.10);
-    --yellow-bd: rgba(245,197,24,0.30);
-    --red:       #A8511D;   /* terracota V14, oscurecido para texto sobre claro */
-    --red-bg:    rgba(217,116,58,0.09);
-    --red-bd:    rgba(217,116,58,0.34);
-    --green:     #3F6B22;   /* verde V14, oscurecido para texto */
-    --green-fill:#6E9A45;
-    --green-bg:  rgba(143,179,107,0.14);
-    --border:    rgba(26,23,20,0.09);
-    --border2:   rgba(26,23,20,0.14);
-    --radius:    14px;
-    --radius-sm: 9px;
-    --shadow:    0 2px 12px rgba(26,23,20,0.07), 0 1px 3px rgba(26,23,20,0.05);
-    --shadow-lg: 0 8px 32px rgba(26,23,20,0.10), 0 2px 8px rgba(26,23,20,0.06);
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: var(--sf);
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    -webkit-font-smoothing: antialiased;
-  }
-
-
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--sf:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Helvetica Neue",Arial,sans-serif;--text:#0D0B08;--text2:#4a453d;--border2:rgba(26,23,20,.14);--yellow:#F5C518}
+body{font-family:var(--sf);background:#fff;color:var(--text);-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
   .top { background:#fff; border-bottom:1px solid var(--border2); }
   .top-in { max-width:1040px; margin:0 auto; padding:20px 24px; display:flex; align-items:center; gap:16px; }
   .top .avatar { width:60px; height:60px; border-radius:50%; overflow:hidden; background:var(--yellow); flex:0 0 auto; }
@@ -55,365 +23,59 @@
   .top .brand b { font-size:26px; line-height:1.05; font-weight:600; letter-spacing:-.02em; }
   .top .brand span { font-size:14px; line-height:1.3; color:var(--text2); }
   .top .brand i { font-style:normal; font-size:12.5px; font-weight:600; color:#8a6d00; }
-  .foot-links { margin-bottom:10px; font-size:13px; }
-  .foot-links a { color:var(--text); font-weight:600; margin:0 10px; text-decoration:none; }
-  .foot-links a:hover { color:#8a6d00; }
-  .foot-tag { margin-top:14px; font-size:11px; font-weight:700; letter-spacing:.2em; line-height:1.6; color:var(--text); }
-  .foot-tag span { color:#8a6d00; }
-
-  .hero {
-    max-width: 620px;
-    margin: 0 auto;
-    padding: 52px 24px 36px;
-    text-align: center;
-  }
-  .hero-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 10.5px;
-    font-weight: 500;
-    letter-spacing: 0.13em;
-    text-transform: uppercase;
-    color: var(--text2);
-    background: var(--surface);
-    border: 1px solid var(--border2);
-    border-radius: 100px;
-    padding: 5px 14px;
-    margin-bottom: 22px;
-    box-shadow: var(--shadow);
-  }
-  .hero h1 {
-    font-family: var(--sf);
-    font-size: clamp(30px, 6vw, 50px);
-    font-weight: 700;
-    line-height: 1.06;
-    letter-spacing: -0.025em;
-    color: var(--text);
-    margin-bottom: 16px;
-  }
-  .hero h1 em { font-style: normal; color: #8a6d00; }
-  .hero p {
-    font-size: 15px;
-    font-weight: 400;
-    color: var(--text2);
-    line-height: 1.68;
-    max-width: 440px;
-    margin: 0 auto 40px;
-  }
-
-  .calc-wrap {
-    max-width: 640px;
-    margin: 0 auto;
-    padding: 0 16px 72px;
-  }
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    box-shadow: var(--shadow-lg);
-    overflow: hidden;
-  }
-  .card-header {
-    padding: 22px 28px 18px;
-    border-bottom: 1px solid var(--border);
-    background: var(--surface2);
-  }
-  .section-label {
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--text3);
-    margin-bottom: 3px;
-  }
-  .card-header h2 {
-    font-family: var(--sf);
-    font-size: 16px;
-    font-weight: 700;
-    color: var(--text);
-  }
-  .card-body { padding: 26px 28px 28px; }
-
-  .field { margin-bottom: 22px; }
-  .field label {
-    display: block;
-    font-size: 11.5px;
-    font-weight: 500;
-    letter-spacing: 0.07em;
-    text-transform: uppercase;
-    color: var(--text2);
-    margin-bottom: 9px;
-  }
-  .input-wrap { position: relative; }
-  .input-prefix {
-    position: absolute;
-    left: 15px;
-    top: 50%;
-    transform: translateY(-50%);
-    font-family: var(--sf);
-    font-size: 18px;
-    font-weight: 700;
-    color: var(--text3);
-    pointer-events: none;
-  }
-  input[type="number"] {
-    width: 100%;
-    background: var(--bg2);
-    border: 1.5px solid var(--border2);
-    border-radius: var(--radius-sm);
-    padding: 13px 16px 13px 32px;
-    font-family: var(--sf);
-    font-size: 26px;
-    font-weight: 700;
-    color: var(--text);
-    outline: none;
-    transition: border-color 0.18s, box-shadow 0.18s;
-    -moz-appearance: textfield;
-    letter-spacing: -0.01em;
-  }
-  input[type="number"]::-webkit-inner-spin-button,
-  input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; }
-  input[type="number"]:focus {
-    border-color: var(--yellow);
-    box-shadow: 0 0 0 3px rgba(245,197,24,0.12);
-  }
-
-  .tab-group { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .tab-btn {
-    background: var(--bg2);
-    border: 1.5px solid var(--border2);
-    border-radius: var(--radius-sm);
-    padding: 14px 12px;
-    cursor: pointer;
-    text-align: center;
-    transition: all 0.18s;
-  }
-  .tab-btn:hover { border-color: rgba(26,23,20,0.22); }
-  .tab-btn.active {
-    background: rgba(245,197,24,0.22);
-    border-color: #F5C518;
-    box-shadow: 0 0 0 3px rgba(245,197,24,0.10);
-  }
-  .tab-btn .tb-name {
-    font-family: var(--sf);
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--text);
-    margin-bottom: 3px;
-  }
-  .tab-btn.active .tb-name { color: #0D0B08; font-weight: 700; }
-  .tab-btn .tb-sub { font-size: 11px; color: var(--text3); line-height: 1.4; }
-
-  #ibkr-method-field { display: none; }
-  #ibkr-method-field.visible { display: block; }
-  #p2p-field { display: none; }
-  #p2p-field.visible { display: block; margin-top: 16px; }
-
-  #xtb-method-field { display: none; }
-  #xtb-method-field.visible { display: block; }
-
-  .result-card.caution-card { background: #FFFDF0; border-color: rgba(138,109,0,0.30); }
-  .result-card.caution-card::before { background: var(--yellow); }
-  .result-card.caution-card .rc-broker { color: #6b5200; }
-  .result-card.caution-card .rt-val { color: #6b5200; }
-  .rc-tag.caution { background: rgba(245,197,24,0.15); color: #8a6d00; border: 1px solid rgba(138,109,0,0.30); }
-  .isd-deferred { background: rgba(245,197,24,0.10); border: 1px solid rgba(138,109,0,0.22); border-radius: var(--radius-sm); padding: 13px 16px; margin-top: 12px; font-size: 12px; color: #6b5200; line-height: 1.6; }
-  .isd-deferred strong { color: #6b5200; }
-
-  .method-group { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .method-btn {
-    background: var(--bg2);
-    border: 1.5px solid var(--border2);
-    border-radius: var(--radius-sm);
-    padding: 13px 12px;
-    cursor: pointer;
-    text-align: center;
-    transition: all 0.18s;
-  }
-  .method-btn:hover { border-color: rgba(26,23,20,0.22); }
-  .method-btn.active { background: rgba(245,197,24,0.22); border-color: #F5C518; box-shadow: 0 0 0 2px rgba(245,197,24,0.10); }
-  .method-btn.active .mb-name { color: #0D0B08; font-weight: 700; }
-  .method-btn.danger-btn { border-color: var(--red-bd); background: var(--red-bg); }
-  .method-btn.danger-btn.active { border-color: var(--red); background: rgba(217,116,58,0.16); }
-  .method-btn .mb-name {
-    font-family: var(--sf);
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--text);
-    margin-bottom: 2px;
-  }
-  .method-btn.danger-btn .mb-name { color: var(--red); }
-  .method-btn .mb-sub { font-size: 11px; color: var(--text3); }
-  .method-btn.danger-btn .mb-sub { color: var(--red); opacity: 0.7; }
-  .method-btn.caution-btn { border-color: rgba(138,109,0,0.25); background: rgba(245,197,24,0.06); }
-  .method-btn.caution-btn.active { border-color: var(--yellow); background: rgba(245,197,24,0.13); }
-  .method-btn.caution-btn .mb-name { color: #6b5200; }
-  .method-btn.caution-btn .mb-sub { color: #8a6d00; opacity: 0.85; }
-
-  .caution-note { background: rgba(245,197,24,0.09); border: 1px solid rgba(138,109,0,0.25); border-radius: var(--radius-sm); padding: 16px 18px; margin-top: 6px; font-size: 13px; color: #6b5200; line-height: 1.65; }
-  .caution-note strong { color: #6b5200; font-weight: 600; }
-
-  #quota-field { display: none; }
-  #quota-field.visible { display: block; margin-top: 18px; }
-  .quota-track { display: flex; align-items: center; gap: 12px; margin-top: 9px; }
-  input[type="range"] {
-    flex: 1;
-    -webkit-appearance: none;
-    height: 5px;
-    background: var(--bg3);
-    border-radius: 3px;
-    outline: none;
-  }
-  input[type="range"]::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    background: var(--text);
-    border: 3px solid var(--yellow);
-    cursor: pointer;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.15);
-  }
-  .quota-val {
-    font-family: var(--sf);
-    font-size: 16px;
-    font-weight: 700;
-    color: var(--text);
-    min-width: 72px;
-    text-align: right;
-  }
-  .quota-hint { font-size: 11.5px; color: var(--text3); margin-top: 8px; line-height: 1.55; font-style: italic; }
-
-  .divider { height: 1px; background: var(--border); margin: 26px 0; }
-
-  .results { display: none; }
-  .results.visible { display: block; animation: fadeUp 0.3s ease; }
-
-  .result-card {
-    border: 1.5px solid var(--border2);
-    border-radius: var(--radius);
-    padding: 20px 22px;
-    margin-bottom: 10px;
-    background: var(--surface2);
-    position: relative;
-    overflow: hidden;
-  }
-  .result-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 3px;
-    background: var(--border);
-  }
-  .result-card.winner { background: #FFFEF5; border-color: var(--yellow); }
-  .result-card.winner::before { background: var(--yellow); }
-  .result-card.danger-card { background: #FDF5EF; border-color: var(--red-bd); }
-  .result-card.danger-card::before { background: var(--red); }
-
-  .rc-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
-  .rc-broker { font-family: var(--sf); font-size: 15px; font-weight: 700; color: var(--text); }
-  .result-card.winner .rc-broker { color: #6b5200; }
-  .result-card.danger-card .rc-broker { color: var(--red); }
-  .rc-tag {
-    font-size: 10px; font-weight: 500; letter-spacing: 0.08em;
-    text-transform: uppercase; padding: 3px 10px; border-radius: 100px;
-  }
-  .rc-tag.best { background: var(--yellow-bg); color: #8a6d00; border: 1px solid var(--yellow-bd); }
-  .rc-tag.neutral { background: var(--bg3); color: var(--text2); border: 1px solid var(--border2); }
-  .rc-tag.risk { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-bd); }
-
-  .rc-rows { display: flex; flex-direction: column; gap: 8px; }
-  .rc-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
-  .rc-row .lbl { color: var(--text2); }
-  .rc-row .val { font-weight: 500; color: var(--text); }
-  .rc-row .val.accent { color: #8a6d00; }
-  .rc-row .val.danger { color: var(--red); }
-  .rc-row .val.good { color: var(--green); }
-
-  .rc-total {
-    display: flex; justify-content: space-between; align-items: flex-end;
-    margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border);
-  }
-  .rt-label { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text2); margin-bottom: 2px; }
-  .rt-val { font-family: var(--sf); font-size: 26px; font-weight: 700; color: var(--text); line-height: 1; }
-  .result-card.winner .rt-val { color: #6b5200; }
-  .result-card.danger-card .rt-val { color: var(--red); }
-  .rt-pct { font-size: 12.5px; color: var(--text2); margin-top: 3px; }
-
-  .recovery { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
-  .rec-row { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; color: var(--text3); margin-bottom: 8px; }
-  .rec-months { font-family: var(--sf); font-size: 14px; font-weight: 700; color: var(--green); }
-  .bar-track { height: 5px; background: var(--bg3); border-radius: 3px; overflow: hidden; }
-  .bar-fill { height: 100%; border-radius: 3px; background: var(--green-fill); transition: width 0.7s cubic-bezier(0.4,0,0.2,1); }
-
-  .verdict { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 16px 18px; margin-top: 6px; font-size: 13px; color: var(--text2); line-height: 1.65; }
-  .verdict strong { color: var(--text); }
-  .danger-note { background: var(--red-bg); border: 1px solid var(--red-bd); border-radius: var(--radius-sm); padding: 16px 18px; margin-top: 6px; font-size: 13px; color: var(--red); line-height: 1.65; }
-  .danger-note strong { color: var(--red); font-weight: 600; }
-
-  .calc-btn {
-    width: 100%; background: var(--text); color: #FFFFFF; border: none;
-    border-radius: var(--radius-sm); padding: 16px;
-    font-family: var(--sf); font-size: 15px; font-weight: 700; letter-spacing: 0.01em;
-    cursor: pointer; transition: opacity 0.18s, transform 0.14s; margin-top: 6px;
-  }
-  .calc-btn:hover { opacity: 0.85; transform: translateY(-1px); }
-  .calc-btn:active { transform: translateY(0); opacity: 1; }
-
-  .cta-card {
-    background: var(--surface); border: 1px solid var(--border); border-top: 2.5px solid var(--text);
-    border-radius: 20px; box-shadow: var(--shadow-lg); padding: 32px 28px; margin-top: 12px; text-align: center;
-  }
-  .cta-eyebrow { font-size: 10px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text3); margin-bottom: 8px; }
-  .cta-card h3 { font-family: var(--sf); font-size: 21px; font-weight: 700; color: var(--text); margin-bottom: 8px; line-height: 1.2; letter-spacing: -0.015em; }
-  .cta-card h3 em { font-style: normal; color: #8a6d00; }
-  .cta-card p { font-size: 13.5px; color: var(--text2); line-height: 1.65; margin-bottom: 22px; max-width: 380px; margin-left: auto; margin-right: auto; }
-  .email-row { display: flex; gap: 8px; max-width: 420px; margin: 0 auto 11px; }
-  .email-input {
-    flex: 1; background: var(--bg2); border: 1.5px solid var(--border2);
-    border-radius: var(--radius-sm); padding: 13px 15px;
-    font-family: var(--sf); font-size: 14px; color: var(--text); outline: none; transition: border-color 0.18s;
-  }
-  .email-input::placeholder { color: var(--text3); }
-  .email-input:focus { border-color: var(--text); }
-  .cta-submit {
-    background: var(--yellow); color: var(--text); border: none; border-radius: var(--radius-sm);
-    padding: 13px 20px; font-family: var(--sf); font-size: 13px; font-weight: 700;
-    cursor: pointer; white-space: nowrap; transition: opacity 0.18s, transform 0.14s;
-  }
-  .cta-submit:hover { opacity: 0.88; transform: translateY(-1px); }
-  .cta-fine { font-size: 11px; color: var(--text3); }
-
-  .success-state { display: none; padding: 8px 0; }
-  .success-state.visible { display: block; }
-  .success-icon { font-size: 36px; margin-bottom: 10px; }
-  .success-state h4 { font-family: var(--sf); font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
-  .success-state p { font-size: 13px; color: var(--text2); line-height: 1.65; }
-
-  .footer { text-align: center; padding: 24px 24px 48px; font-size: 11px; color: var(--text3); line-height: 1.7; max-width: 640px; margin: 0 auto; }
-
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(10px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-  @media (max-width: 480px) {
     .top-in { padding:14px 16px; gap:12px; }
     .top .avatar { width:48px; height:48px; }
     .top .bar { height:38px; }
     .top .brand b { font-size:20px; }
     .top .brand span { font-size:12px; }
-    .hero { padding: 36px 16px 24px; }
-    .card-body { padding: 20px 18px; }
-    .cta-card { padding: 24px 18px; }
-    .email-row { flex-direction: column; }
-    .method-group { grid-template-columns: 1fr; }
-    .tab-group { grid-template-columns: 1fr; }
-  }
+a{color:#0D0B08}a:hover{color:#8a6d00}
+input,button{font-family:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #0D0B08;outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:36px 40px 48px;display:flex;flex-direction:column;gap:24px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.2em;color:#8a6d00}
+h1{font-size:clamp(32px,4.4vw,52px);line-height:1.08;letter-spacing:-.03em}
+.lead{font-size:18px;line-height:1.55;color:#44423d}
+.intro{display:flex;flex-direction:column;gap:12px}
+.cols{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.panel{flex:1 1 300px;max-width:100%;background:#F6F4EF;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:20px}
+.field{display:flex;flex-direction:column;gap:8px}
+.lbl{display:flex;justify-content:space-between;font-size:14px;font-weight:600}
+.help{font-size:13px;line-height:1.45;color:#5a5750}
+#monto{height:58px;width:100%;border:1.5px solid #CFCABF;border-radius:10px;padding:0 16px;font-size:28px;font-weight:700;background:#fff}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{flex:1 0 auto;min-height:44px;padding:0 8px;border-radius:10px;border:1.5px solid #CFCABF;background:#fff;font-size:14px;font-weight:600}
+.chip[aria-pressed=true]{border:2px solid #F5C518;background:#F5C518}
+#p2p{width:100%;height:44px;accent-color:#F5C518}
+.out{flex:2 1 560px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.cards{display:flex;flex-wrap:wrap;gap:16px;align-items:stretch}
+.card{flex:1 1 280px;min-width:0;border:1px solid #E8E4DE;border-radius:14px;padding:24px;display:flex;flex-direction:column}
+.card.usdc{border:2px solid #F5C518;background:#FFFDF4}
+.card h2{font-size:16px}
+.card .sub{font-size:13px;color:#5a5750;padding-top:2px}
+.total{font-size:44px;font-weight:800;letter-spacing:-.02em;padding-top:14px;overflow-wrap:anywhere}
+.pct{font-size:15px;color:#5a5750;padding-bottom:14px}
+.row{display:flex;justify-content:space-between;gap:12px;font-size:14px;line-height:1.4;color:#44423d;padding:9px 0;border-top:1px solid #E8E4DE}
+.row strong{color:#0D0B08;white-space:nowrap}
+.verdict{background:#0D0B08;color:#fff;border-radius:10px;padding:18px 22px;font-size:17px;line-height:1.5}
+.note{border:1px solid #E8E4DE;border-radius:10px;padding:16px 22px;font-size:14px;line-height:1.55;color:#44423d}
+.facts{display:flex;flex-wrap:wrap;gap:24px;padding-top:24px;border-top:1px solid #E8E4DE;font-size:14px;line-height:1.55;color:#44423d}
+.facts>div{flex:1 1 260px}
+.facts b{display:block;color:#0D0B08;padding-bottom:4px}
+.band{background:#F5C518}
+.band-in{max-width:1200px;margin:0 auto;padding:56px 40px;display:flex;flex-wrap:wrap;align-items:center;gap:32px 56px}
+.band-in>div{flex:1 1 320px;display:flex;flex-direction:column;gap:12px}
+.band h2{font-size:clamp(28px,3.4vw,40px);line-height:1.1;letter-spacing:-.02em}
+.band p{font-size:17px;line-height:1.5}
+.form{display:flex;flex-wrap:wrap;gap:12px}
+.form input{flex:1 1 220px;min-width:0;height:54px;border:0;border-radius:10px;padding:0 20px;font-size:16px;background:#fff}
+.form button{flex:1 0 auto;height:54px;border:0;border-radius:10px;padding:0 28px;background:#0D0B08;color:#fff;font-size:16px;font-weight:700}
+.fine{font-size:15px}
+@media(max-width:860px){.wrap{padding:28px 20px 40px}.band-in{padding:40px 20px}}
 </style>
 <style>
 /* Footer de marca (igual a la newsletter) */
-.jv-foot{display:block;width:100%;background:#F8F7F3;border-top:1px solid #E8E4DE;margin-top:40px;text-align:left;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',Inter,'Helvetica Neue',Arial,sans-serif;color:#0D0B08;box-sizing:border-box}
+.jv-foot{display:block;width:100%;background:#F8F7F3;border-top:1px solid #E8E4DE;text-align:left;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',Inter,'Helvetica Neue',Arial,sans-serif;color:#0D0B08;box-sizing:border-box}
 .jv-foot *{box-sizing:border-box}
 .jv-in{max-width:1200px;margin:0 auto;padding:40px 40px 48px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px}
 .jv-l{flex:1 1 420px;max-width:640px;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.5;color:#5a5750}
@@ -432,7 +94,7 @@
 .top .brand b{font-size:42px}
 .top .brand span{font-size:19px}
 @media (max-width:860px){.top .top-in{padding:20px 24px;gap:14px}.top .avatar{width:68px;height:68px}.top .bar{width:4px;height:54px;flex-basis:4px}.top .brand b{font-size:27px}.top .brand span{font-size:13px}}
-.calc-btn,.cta-submit,.email-input,input[type=number],.tab-btn,.method-btn{border-radius:10px}
+
 </style>
 <script>
 /* Al recargar, la pagina vuelve al inicio */
@@ -441,10 +103,8 @@ if('scrollRestoration' in history)history.scrollRestoration='manual';
 if(n&&n.type==='reload'&&location.hash)history.replaceState(null,'',location.pathname+location.search);})();
 addEventListener('pageshow',function(){var n=performance.getEntriesByType('navigation')[0];if(n&&n.type==='reload')scrollTo({top:0,behavior:'instant'});});
 </script>
-<style>.jv-foot{margin-top:0}</style>
 </head>
 <body>
-
 <header class="top">
   <div class="top-in">
     <div class="avatar"><img src="avatar.png" alt="Juan Votruba" width="60" height="60"></div>
@@ -453,513 +113,111 @@ addEventListener('pageshow',function(){var n=performance.getEntriesByType('navig
   </div>
 </header>
 
-<div class="hero">
-  <h1>¿Cuánto Cuesta Invertir<br><em>Desde Ecuador?</em></h1>
-  <p>Calcula el costo real de entrar al mercado americano — ISD, comisión bancaria, y en cuántos meses lo recuperas.</p>
-</div>
-
-<div class="calc-wrap">
-  <div class="card">
-    <div class="card-header">
-      <div class="section-label">Configura tu inversión</div>
-      <h2>Ingresa tu monto y situación</h2>
+<main class="wrap">
+  <div class="intro">
+    <div class="eyebrow">CALCULADORA GRATUITA · ECUADOR</div>
+    <h1>¿Cuánto te cuesta invertir desde Ecuador?</h1>
+    <p class="lead">Escribe tu monto y compara las dos formas de fondear Interactive Brokers.</p>
+  </div>
+  <div class="cols">
+    <div class="panel">
+      <div class="field">
+        <label class="lbl" for="monto">Monto a invertir (USD)</label>
+        <input id="monto" type="number" inputmode="decimal" min="100" step="100" value="5000">
+        <div class="chips" id="quick">
+          <button type="button" class="chip" data-v="1000">$1,000</button><button type="button" class="chip" data-v="3000">$3,000</button><button type="button" class="chip" data-v="5000">$5,000</button><button type="button" class="chip" data-v="10000">$10,000</button>
+        </div>
+      </div>
+      <div class="field">
+        <div class="help" id="year-note">Exención de ISD 2027: $1,500 por quincena, sumando todos tus envíos (3 salarios básicos de $500, Decreto 538; cálculo propio). <strong id="until">Hasta el 31 de diciembre de 2026 sigue en $1,446.</strong></div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="p2p"><span>Premium P2P al comprar USDC</span><span id="p2p-lbl"></span></label>
+        <input id="p2p" type="range" min="0" max="2" step="0.05" value="1">
+        <div class="help">Cambia todos los días. Revísalo antes de comprar.</div>
+      </div>
     </div>
-    <div class="card-body">
-
-      <div class="field">
-        <label>Monto a invertir</label>
-        <div class="input-wrap">
-          <span class="input-prefix">$</span>
-          <input type="number" id="amount" value="5000" min="100" max="200000" step="100" oninput="clearResults()">
+    <div class="out">
+      <div class="cards" aria-live="polite">
+        <div class="card">
+          <h2>Transferencia bancaria</h2><div class="sub">Wire desde Pichincha · ISD incluido</div>
+          <div class="total" id="wire-total"></div><div class="pct" id="wire-pct"></div>
+          <div class="row"><span>Comisión del banco</span><strong id="fee"></strong></div>
+          <div class="row"><span>ISD 5% sobre lo que supera <span id="exempt"></span></span><strong id="isd"></strong></div>
+        </div>
+        <div class="card usdc">
+          <h2>Moneda digital (USDC)</h2><div class="sub">P2P + Polygon · sin contar ISD</div>
+          <div class="total" id="usdc-total"></div><div class="pct" id="usdc-pct"></div>
+          <div class="row"><span>Premium P2P</span><strong id="p2p-cost"></strong></div>
+          <div class="row"><span>Conversión a dólares (zerohash)</span><strong id="zh"></strong></div>
+          <div class="row"><span>Red Polygon (aprox.)</span><strong>$0.12</strong></div>
         </div>
       </div>
-
-      <div class="field">
-        <label>Broker</label>
-        <div class="tab-group">
-          <button class="tab-btn active" id="tab-ibkr" onclick="selectBroker('ibkr')">
-            <div class="tb-name">Interactive Brokers</div>
-            <div class="tb-sub">Regulado por la SEC · SIPC hasta $500K</div>
-          </button>
-          <button class="tab-btn" id="tab-xtb" onclick="selectBroker('xtb')">
-            <div class="tb-name">XTB</div>
-            <div class="tb-sub">Solo cuentas existentes<br>Cerrado a nuevos de Ecuador</div>
-          </button>
-        </div>
-      </div>
-
-      <div id="ibkr-method-field" class="field">
-        <label>Método de depósito en IBKR</label>
-        <div class="method-group">
-          <button class="method-btn active" id="tab-wire" onclick="selectIbkrMethod('wire')">
-            <div class="mb-name">Transferencia bancaria</div>
-            <div class="mb-sub">Wire SWIFT · regulado · directo</div>
-          </button>
-          <button class="method-btn caution-btn" id="tab-usdc" onclick="selectIbkrMethod('usdc')">
-            <div class="mb-name">USDC · Polygon</div>
-            <div class="mb-sub">Binance P2P · menor costo</div>
-          </button>
-        </div>
-
-        <div id="p2p-field">
-          <div style="font-size:11px;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;color:var(--text2);margin-bottom:9px;margin-top:14px;">Premium P2P Binance</div>
-          <div class="quota-track">
-            <input type="range" id="p2p-slider" min="0" max="2" step="0.1" value="1" oninput="updateP2PLabel()">
-            <div class="quota-val" id="p2p-lbl">1.0%</div>
-          </div>
-          <div class="quota-hint">Verifica el premium actual en Binance P2P antes de transferir. Los mejores vendedores en Ecuador ofrecen 0.5%–1%. Más de 1.5% — busca otra oferta.</div>
-        </div>
-      </div>
-
-      <div id="xtb-method-field" class="field">
-        <label>Método de depósito en XTB</label>
-        <div id="xtb-closed-note" class="caution-note" style="display:none; margin-bottom:16px;">
-          <strong>XTB ya no acepta clientes nuevos de Ecuador</strong> (verificado en su centro de ayuda, nov-2026). Esta opción sirve solo si <strong>ya tienes una cuenta XTB</strong> abierta. Si vas a empezar de cero, la ruta es Interactive Brokers.
-        </div>
-        
-        <div class="method-group">
-          <button class="method-btn active" id="tab-card" onclick="selectXtbMethod('card')">
-            <div class="mb-name">Tarjeta</div>
-            <div class="mb-sub">~2% banco (estimado) · cupo $5,188.26 (2025–2027)</div>
-          </button>
-          <button class="method-btn caution-btn" id="tab-safety" onclick="selectXtbMethod('safety')">
-            <div class="mb-name">SafetyPay</div>
-            <div class="mb-sub">Válido ≤ $1,446 / quincena</div>
-          </button>
-        </div>
-      </div>
-
-      <div id="quota-field" class="field">
-        <label>Cupo de exención disponible (tarjeta)</label>
-        <div class="quota-track">
-          <input type="range" id="quota" min="0" max="5188" step="4" value="3000" oninput="updateQuotaLabel()">
-          <div class="quota-val" id="quota-lbl">$3,000</div>
-        </div>
-        <div class="quota-hint">Cupo total (2025–2027): $5,188.26 — compartido con Netflix, Amazon, viajes y todas tus compras internacionales con tarjeta.</div>
-      </div>
-
-      <div id="safetypay-info-field" style="display:none; margin-top:18px;">
-        <div class="caution-note">
-          <strong>Regla del ISD para SafetyPay:</strong> La exención es <strong>$1,446 por quincena</strong> — no mensual ni anual. Hay dos ventanas por mes:<br>
-          <span style="display:inline-block;margin-top:6px;">📅 <strong>Quincena 1:</strong> días 1 al 15 del mes</span><br>
-          <span style="display:inline-block;margin-top:3px;">📅 <strong>Quincena 2:</strong> días 16 al último del mes</span><br>
-          <span style="display:inline-block;margin-top:6px;">Puedes invertir <strong>cualquier monto sin ISD</strong> dividiendo en transferencias de ≤ $1,446 por quincena. La calculadora te mostrará el plan exacto.</span>
-        </div>
-      </div>
-
-      <button class="calc-btn" onclick="calculate()">Calcular mi costo →</button>
-
-      <div class="divider" id="div1" style="display:none;"></div>
-      <div class="results" id="results">
-        <div class="section-label" style="margin-bottom:14px;">Tu resultado</div>
-        <div id="result-cards"></div>
-        <div id="verdict-box"></div>
-      </div>
-
+      <div class="verdict" id="verdict" aria-live="polite"></div>
+      <div class="note"><strong>ISD y moneda digital: no está definido.</strong> Si el SRI lo aplicara a este envío, la vía USDC costaría <strong id="usdc-isd" style="white-space:nowrap"></strong> en total. Confírmalo con un tributarista.</div>
+      <div class="note"><strong>¿Y los brokers donde no te cobran ISD?</strong> Algunos permiten depositar con tarjeta o con una pasarela de pago, y no ves ningún cargo. Que no te lo retengan no significa que no lo debas. En transferencias está exento hasta <span id="ex2"></span> por quincena desde 2027. Para tarjetas hay un cupo de $5,188.26 al año, pero el reglamento define consumo como pago de bienes o servicios y no menciona los depósitos a un broker: confírmalo antes de contar con ese cupo. La responsabilidad de declarar es tuya, no del broker.</div>
+      <div class="help" id="over" hidden>IBKR admite hasta $25,000 por día en este método.</div>
     </div>
   </div>
+  <div class="facts">
+    <div><b>Antes de enviar</b>El depósito en USDC no se puede retirar durante 30 días hábiles. Es solo para cuentas individuales en países habilitados.</div>
+    <div><b>No incluido</b>El banco corresponsal puede descontar un valor del wire. XTB no abre cuentas nuevas desde Ecuador, por eso no aparece.</div>
+    <div><b>Fuentes, al 14 dic 2026</b><a href="https://www.sri.gob.ec/impuesto-a-la-salida-de-divisas-isd" target="_blank" rel="noopener">SRI: ISD</a> · <a href="https://www.sri.gob.ec/o/sri-portlet-biblioteca-alfresco-internet/descargar/1a7dcfa8-2811-4ef9-a7ee-0fdddbdc41ab/REGLAMENTO_PARA_LA_APLICACI%C3%93N_DEL_ISD.pdf" target="_blank" rel="noopener">SRI: reglamento ISD</a> · <a href="https://www.pichincha.com/sites/default/files/documents/2026-11/tarifario-web-diciembre-2026.pdf" target="_blank" rel="noopener">Pichincha: tarifario dic 2026</a> · <a href="https://www.interactivebrokers.com/support/faq/content/deposit-via-stablecoin-1331500535" target="_blank" rel="noopener">IBKR: moneda digital</a></div>
+  </div>
+</main>
 
-  <div class="cta-card" id="cta" style="display:none;">
-    <div class="cta-eyebrow">Recurso gratuito</div>
-    <h3>Descarga la <em>Guía de Costos</em><br>del Inversor Ecuatoriano</h3>
-    <p>PDF de referencia con la tabla completa de costos, las reglas del ISD, el análisis USDC, y la estrategia óptima según tu perfil. Para tener siempre a mano.</p>
-    <div id="form-state">
-      <div class="email-row">
-        <input type="email" class="email-input" id="email-input" placeholder="tu@correo.com">
-        <button class="cta-submit" onclick="handleSubmit()">Descargar →</button>
-      </div>
-      <div class="cta-fine">Te envío la guía y, cada lunes, un correo corto con cifras con fuente. Sin spam. Cancela cuando quieras.</div>
-    </div>
-    <div class="success-state" id="success-state">
-      <div class="success-icon">✓</div>
-      <h4>Listo — revisa tu correo</h4>
-      <p>Te enviamos un correo para confirmar tu suscripción. Al confirmarlo recibes la guía en PDF.<br>Si no llega en unos minutos, revisa Spam o Promociones.</p>
+<section class="band">
+  <div class="band-in">
+    <div><h2>Llévate la Guía de Costos.</h2><p>PDF gratis. Lo recibes al confirmar tu correo.</p></div>
+    <div>
+      <form class="form" id="kit" novalidate><input type="email" id="email" aria-label="Tu correo electrónico" placeholder="Tu correo electrónico" autocomplete="email"><button type="submit">Quiero la guía</button></form>
+      <p class="fine" id="msg" role="status">Recibes la guía y el correo de los lunes. Cancela cuando quieras.</p>
     </div>
   </div>
-</div>
+</section>
 
-<div class="jv-foot"><div class="jv-in"><div class="jv-l"><p>© 2026 Juan Votruba · <a href="https://newsletter.juanvotruba.com/privacidad.html">Política de privacidad</a></p><p>Calculadora educativa — no constituye asesoría financiera o tributaria certificada.<br>
-    Tarifas bancarias verificadas abril 2026 · ISD 2026 verificado en el SRI (nov-2026): exención $1,446 por quincena · XTB ya no acepta clientes nuevos de Ecuador</p><div class="foot-links"><a href="https://newsletter.juanvotruba.com" style="white-space:nowrap">Newsletter: Lunes en Wall Street</a> · <a href="https://mentoria.juanvotruba.com" style="white-space:nowrap">Mentoría 1:1</a> · <a href="https://www.youtube.com/@juanvotruba">YouTube</a></div></div><div class="jv-tag">Construye tu libertad.</div></div></div>
+<div class="jv-foot"><div class="jv-in"><div class="jv-l"><p>© 2026 Juan Votruba · <a href="https://newsletter.juanvotruba.com/privacidad.html">Política de privacidad</a></p><p>Calculadora educativa. No es asesoría financiera, legal ni tributaria.</p><div class="foot-links"><a href="https://newsletter.juanvotruba.com" style="white-space:nowrap">Newsletter: Lunes en Wall Street</a> · <a href="https://mentoria.juanvotruba.com" style="white-space:nowrap">Mentoría 1:1</a> · <a href="https://www.youtube.com/@juanvotruba">YouTube</a></div></div><div class="jv-tag">Construye tu libertad.</div></div></div>
 <script>
-  let broker      = 'ibkr';
-  let ibkrMethod  = 'wire';
-  let xtbMethod   = 'card';
-
-  // ── BROKER SELECTION
-  function selectBroker(b) {
-    broker = b;
-    document.getElementById('tab-ibkr').classList.toggle('active', b === 'ibkr');
-    document.getElementById('tab-xtb').classList.toggle('active', b === 'xtb');
-    const ibkrField  = document.getElementById('ibkr-method-field');
-    const xtbField   = document.getElementById('xtb-method-field');
-    const quotaField = document.getElementById('quota-field');
-    if (b === 'ibkr') {
-      ibkrField.classList.add('visible');
-      xtbField.classList.remove('visible');
-      quotaField.classList.remove('visible');
-      document.getElementById('safetypay-info-field').style.display = 'none';
-      document.getElementById('xtb-closed-note').style.display = 'none';
-      syncIbkrFields();
-    } else {
-      ibkrField.classList.remove('visible');
-      xtbField.classList.add('visible');
-      document.getElementById('xtb-closed-note').style.display = 'block';
-      quotaField.classList.toggle('visible', xtbMethod === 'card');
-      document.getElementById('safetypay-info-field').style.display = xtbMethod === 'safety' ? 'block' : 'none';
-    }
-    clearResults();
-  }
-
-  // ── IBKR METHOD
-  function selectIbkrMethod(m) {
-    ibkrMethod = m;
-    document.getElementById('tab-wire').classList.toggle('active', m === 'wire');
-    document.getElementById('tab-usdc').classList.toggle('active', m === 'usdc');
-    syncIbkrFields();
-    clearResults();
-  }
-
-  function syncIbkrFields() {
-    document.getElementById('p2p-field').classList.toggle('visible', ibkrMethod === 'usdc');
-  }
-
-  // ── XTB METHOD
-  function selectXtbMethod(m) {
-    xtbMethod = m;
-    document.getElementById('tab-card').classList.toggle('active', m === 'card');
-    document.getElementById('tab-safety').classList.toggle('active', m === 'safety');
-    document.getElementById('quota-field').classList.toggle('visible', m === 'card');
-    document.getElementById('safetypay-info-field').style.display = m === 'safety' ? 'block' : 'none';
-    clearResults();
-  }
-
-  // ── LABEL UPDATES
-  function updateQuotaLabel() {
-    const v = parseInt(document.getElementById('quota').value);
-    document.getElementById('quota-lbl').textContent = '$' + v.toLocaleString('en-US');
-    clearResults();
-  }
-
-  function updateP2PLabel() {
-    const v = parseFloat(document.getElementById('p2p-slider').value).toFixed(1);
-    document.getElementById('p2p-lbl').textContent = v + '%';
-    clearResults();
-  }
-
-  // ── CLEAR RESULTS
-  function clearResults() {
-    document.getElementById('results').classList.remove('visible');
-    document.getElementById('div1').style.display = 'none';
-    document.getElementById('cta').style.display  = 'none';
-  }
-
-  // ── HELPERS
-  function wireFee(a) {
-    if (a <= 1000)  return 56.97;
-    if (a <= 5000)  return 76.31;
-    if (a <= 10000) return 97.96;
-    return 115.00;
-  }
-  function isdCalc(a)  { return Math.max(0, (a - 1446) * 0.05); }
-  // Meses para recuperar el costo de entrada con el rendimiento anual 'rate' del S&P 500
-  function recoverMonths(cost, amount, rate) {
-    const m = amount * (rate / 12);
-    return m > 0 ? (cost / m).toFixed(1) : '—';
-  }
-  // Dos supuestos: S&P 500 al 7% (conservador) y al 10% (histórico nominal aprox.)
-  function recoveryRows(cost, amount, label) {
-    const r7  = recoverMonths(cost, amount, 0.07);
-    const r10 = recoverMonths(cost, amount, 0.10);
-    const barW = Math.min(100, parseFloat(r7) / 18 * 100);
-    return `<div class="rec-row"><span>${label} si el S&amp;P 500 rinde 7%/año</span><span class="rec-months">${r7} meses</span></div>
-            <div class="rec-row"><span>${label} si el S&amp;P 500 rinde 10%/año</span><span class="rec-months">${r10} meses</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width:${barW}%"></div></div>`;
-  }
-  function fmt(n)      { return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
-  function pctOf(n, t) { return (n / t * 100).toFixed(2) + '%'; }
-
-  // ── MAIN CALCULATION
-  function calculate() {
-    const amount = parseFloat(document.getElementById('amount').value) || 0;
-    if (amount < 100) { alert('Ingresa un monto de al menos $100.'); return; }
-
-    let cardsHTML   = '';
-    let verdictHTML = '';
-
-    // ─────────── IBKR WIRE ───────────
-    if (broker === 'ibkr' && ibkrMethod === 'wire') {
-      const fee   = wireFee(amount);
-      const isd   = isdCalc(amount);
-      const total = fee + isd;
-      const rec7  = recoverMonths(total, amount, 0.07);
-      const rec10 = recoverMonths(total, amount, 0.10);
-
-      cardsHTML = `
-        <div class="result-card winner">
-          <div class="rc-top">
-            <div class="rc-broker">IBKR — Transferencia bancaria</div>
-            <div class="rc-tag best">Método directo</div>
-          </div>
-          <div class="rc-rows">
-            <div class="rc-row"><span class="lbl">Comisión bancaria (regulada, idéntica en todos los bancos)</span><span class="val">${fmt(fee)}</span></div>
-            <div class="rc-row"><span class="lbl">ISD — 5% sobre exceso de $1,446/quincena</span><span class="val ${isd > 0 ? 'accent' : 'good'}">${fmt(isd)}</span></div>
-          </div>
-          <div class="rc-total">
-            <div><div class="rt-label">Costo total de entrada</div><div class="rt-pct">${pctOf(total, amount)} del capital</div></div>
-            <div class="rt-val">${fmt(total)}</div>
-          </div>
-          <div class="recovery">
-            ${recoveryRows(total, amount, 'Recuperas este costo en')}
-          </div>
-        </div>`;
-
-      if (amount < 3000) {
-        verdictHTML = `<div class="verdict"><strong>Nota:</strong> Con ${fmt(amount)}, el costo (${pctOf(total, amount)}) es alto porque la comisión bancaria es un monto fijo (${fmt(fee)} en este rango) y pesa mucho sobre un monto pequeño. Considera acumular hasta $3,000–$5,000. El punto óptimo matemático es <strong>$5,000 → 5.08% de costo.</strong></div>`;
-      } else if (amount <= 5000) {
-        verdictHTML = `<div class="verdict"><strong>Punto óptimo:</strong> Este rango tiene el mejor ratio costo/capital en IBKR. Pagas ${fmt(fee)} de comisión + ${fmt(isd)} de ISD = ${fmt(total)}. Lo recuperas en ${rec10}–${rec7} meses con el S&P 500 (si rinde 10% o 7% al año). Acciones enteras en custodia DTC/DTCC; protección SIPC hasta $500,000 (máx. $250,000 en efectivo).</div>`;
-      } else {
-        verdictHTML = `<div class="verdict">Con ${fmt(amount)}, la comisión bancaria representa solo el ${((fee/total)*100).toFixed(0)}% del costo total — muy eficiente. El ISD domina el costo total. Acciones enteras en custodia DTC/DTCC; protección SIPC hasta $500,000 (máx. $250,000 en efectivo).</div>`;
-      }
-
-    // ─────────── IBKR USDC · P2P ───────────
-    } else if (broker === 'ibkr' && ibkrMethod === 'usdc') {
-      const p2pPct      = parseFloat(document.getElementById('p2p-slider').value) / 100;
-      const p2pCost     = amount * p2pPct;
-      const zeroHash    = Math.max(1, Math.min(amount,5000)*0.0035 + Math.max(0,Math.min(amount,20000)-5000)*0.002 + Math.max(0,amount-20000)*0.001);
-      const gas         = 0.12;
-      const visibleCost = p2pCost + zeroHash + gas;
-      // Rango observado en transferencias reales de $250: premium 0.15%–0.63% (el premium de Binance P2P es variable)
-      const rngLo       = amount * 0.0015 + zeroHash + gas;
-      const rngHi       = amount * 0.0063 + zeroHash + gas;
-      const wireTotal   = wireFee(amount) + isdCalc(amount);
-      const limitWarn   = amount > 25000 ? `<div class="rc-row"><span class="lbl" style="color:var(--red);">⚠ Límite IBKR por día: $25,000 (mensual: $250,000)</span><span class="val danger">Excede el límite diario</span></div>` : '';
-      const zhMinNote   = amount < 286 ? `<div class="rc-row"><span class="lbl" style="font-style:italic;font-size:11px;">Zerohash mínimo $1 activo (0.35% de ${fmt(amount)} = ${fmt(amount*0.0035)} &lt; $1)</span><span class="val" style="font-size:11px;">mín. $1.00</span></div>` : '';
-
-      cardsHTML = `
-        <div class="result-card caution-card">
-          <div class="rc-top">
-            <div class="rc-broker">IBKR — USDC vía Polygon</div>
-            <div class="rc-tag caution">Desde Ecuador (P2P)</div>
-          </div>
-          <div class="rc-rows">
-            <div class="rc-row"><span class="lbl">Premium P2P Binance (${(p2pPct*100).toFixed(1)}%)</span><span class="val accent">${fmt(p2pCost)}</span></div>
-            <div class="rc-row"><span class="lbl">Conversión USDT → USDC en Binance</span><span class="val good">$0.00</span></div>
-            <div class="rc-row"><span class="lbl">Zerohash — conversión USDC → USD (0.35% los primeros $5,000 · 0.20% los siguientes $15,000 · 0.10% sobre $20,000; mín. $1)</span><span class="val">${fmt(zeroHash)}</span></div>
-            ${zhMinNote}
-            <div class="rc-row"><span class="lbl">Gas fee red Polygon (varía por congestión)</span><span class="val good">~$0.12</span></div>
-            ${limitWarn}
-          </div>
-          <div class="rc-total">
-            <div><div class="rt-label">Costo visible de entrada</div><div class="rt-pct">${pctOf(visibleCost, amount)} del capital</div></div>
-            <div class="rt-val">${fmt(visibleCost)}</div>
-          </div>
-          <div class="recovery">
-            <div class="rec-row"><span>Rango según el premium de Binance (0.15%–0.63% en mis transferencias de $250)</span><span style="font-family:var(--sf);font-size:14px;font-weight:700;white-space:nowrap;margin-left:12px;">${pctOf(rngLo, amount)} – ${pctOf(rngHi, amount)}</span></div>
-            ${recoveryRows(visibleCost, amount, 'Recuperas el costo visible en')}
-          </div>
-          <div class="isd-deferred">
-            <strong>⚠ ISD — zona gris regulatoria</strong><br>
-            La compra de USDT es una transferencia local entre cuentas ecuatorianas — no genera ISD. El punto incierto es el envío de USDC vía Polygon a IBKR: es una transferencia de valor en dólares hacia el exterior sin intervención bancaria. Hasta hoy no hay regulación específica del SRI para este tipo de transacción ni agente de retención, y en la práctica no se ha declarado nada al SRI por estas operaciones con USDC (experiencia del autor). No está prohibido, pero tampoco está explícitamente exento. Consulta con un tributarista antes de usar esta ruta para montos significativos.
-          </div>
-          <div class="isd-deferred">
-            <strong>Condiciones de IBKR (verificadas nov-2026)</strong><br>
-            Mínimo $10 por depósito · máx. $25,000 por día y $250,000 por mes. Solo cuentas individuales en países habilitados (IBKR no publica la lista; no todos los clientes ven la opción). Los fondos depositados con stablecoin no se pueden retirar durante 30 días hábiles.
-          </div>
-        </div>
-        <div class="result-card" style="padding:14px 22px; margin-top:8px;">
-          <div class="rc-top" style="margin-bottom:8px;">
-            <div class="rc-broker" style="font-size:13px;color:var(--text2);">Para comparar: IBKR wire al mismo monto</div>
-            <div class="rc-tag neutral">ISD declarado</div>
-          </div>
-          <div class="rc-row"><span class="lbl" style="font-size:12px;">Comisión + ISD (todo declarado)</span><span class="val">${fmt(wireTotal)} · ${pctOf(wireTotal, amount)}</span></div>
-        </div>`;
-
-      verdictHTML = `<div class="verdict"><strong>Costo visible: ${fmt(visibleCost)} (${pctOf(visibleCost, amount)})</strong> — significativamente más bajo que el wire (${fmt(wireTotal)}). Este es el costo real de bolsillo.<br><br><strong>Zona gris regulatoria:</strong> La compra de USDT es local y no genera ISD. Hasta hoy no hay regulación específica del SRI para el envío de USDC al exterior ni agente de retención, y en la práctica no se ha declarado nada al SRI por estas operaciones (experiencia del autor). No está prohibido, pero tampoco está explícitamente exento. Consulta con un tributarista antes de usar esta ruta para montos significativos.<br><br><span style="font-size:11px;color:var(--text3);">Dato verificado abril 2026: $250 enviados → $2.70 de costo total (1.08%). Gas Polygon $0.12. Zerohash mínimo $1 activo bajo $286. P2P premium 0.63% en esa prueba (el premium de Binance P2P es variable: ajústalo con el deslizador). — Si en el futuro cuentas con fondos en USD fuera de Ecuador, puedes fondear IBKR vía ACH con costo mínimo o nulo.</span></div>`;
-
-    // ─────────── XTB TARJETA ───────────
-    } else if (broker === 'xtb' && xtbMethod === 'card') {
-      const quota     = parseFloat(document.getElementById('quota').value) || 0;
-      const cardFee   = amount * 0.02;
-      const isd       = Math.max(0, (amount - quota) * 0.05);
-      const total     = cardFee + isd;
-      const ibkrTotal = wireFee(amount) + isdCalc(amount);
-      const xtbWins   = total < ibkrTotal;
-
-      cardsHTML = `
-        <div class="result-card ${xtbWins ? 'winner' : ''}">
-          <div class="rc-top">
-            <div class="rc-broker">XTB — Tarjeta</div>
-            <div class="rc-tag ${xtbWins ? 'best' : 'neutral'}">${xtbWins ? 'Más barato' : 'Alternativa'}</div>
-          </div>
-          <div class="rc-rows">
-            <div class="rc-row"><span class="lbl">Comisión de tu banco por consumo en el exterior (~2%, estimado)</span><span class="val">${fmt(cardFee)}</span></div>
-            <div class="rc-row"><span class="lbl">ISD (exceso sobre cupo $${quota.toLocaleString('en-US')})</span><span class="val ${isd > 0 ? 'danger' : 'good'}">${fmt(isd)}</span></div>
-          </div>
-          <div class="rc-total">
-            <div><div class="rt-label">Costo total de entrada</div><div class="rt-pct">${pctOf(total, amount)} del capital</div></div>
-            <div class="rt-val">${fmt(total)}</div>
-          </div>
-          ${total > 0 ? `<div class="recovery">${recoveryRows(total, amount, 'Recuperas este costo en')}</div>` : ''}
-        </div>
-        <div class="result-card" style="padding:14px 22px;">
-          <div class="rc-top" style="margin-bottom:8px;">
-            <div class="rc-broker" style="font-size:13px;color:var(--text2);">Para comparar: IBKR wire al mismo monto</div>
-            <div class="rc-tag ${!xtbWins ? 'best' : 'neutral'}">${!xtbWins ? 'Más barato' : 'Más caro'}</div>
-          </div>
-          <div class="rc-row"><span class="lbl" style="font-size:12px;">Comisión bancaria + ISD</span><span class="val">${fmt(ibkrTotal)} · ${pctOf(ibkrTotal, amount)}</span></div>
-        </div>`;
-
-      if (quota >= amount) {
-        verdictHTML = `<div class="verdict"><strong>Cupo disponible cubre el monto completo.</strong> Solo pagas ${fmt(cardFee)} (~2% estimado: comisión de tu banco emisor; XTB cobra $0 por depósitos con tarjeta según su tabla de comisiones LATAM, abril 2026). Sin ISD. XTB es la opción más barata en este rango. <strong>Importante:</strong> Compra acciones o ETFs enteros — las fracciones en XTB son derechos fiduciarios, no el activo real. Considera migrar a IBKR cuando acumules $5,000.</div>`;
-      } else {
-        verdictHTML = `<div class="verdict">Con cupo de $${quota.toLocaleString('en-US')}, el ISD sobre el exceso es ${fmt(isd)}. Total: ${fmt(total)} (${pctOf(total, amount)}). ${!xtbWins ? '<strong>En este caso IBKR es más barato</strong> — el cupo agotado elimina la ventaja de la tarjeta.' : `XTB sigue siendo ${fmt(ibkrTotal - total)} más barato que IBKR a este monto y cupo.`}</div>`;
-      }
-
-    // ─────────── XTB SAFETYPAY ───────────
-    } else {
-      const exemption = 1446;
-      const isd       = Math.max(0, (amount - exemption) * 0.05);
-      const penalty   = isd * 0.20;
-      const interest  = isd * 0.0883;
-      const worst     = isd + penalty + interest;
-
-      if (isd === 0) {
-        // SAFE: amount ≤ $1,446
-        cardsHTML = `
-          <div class="result-card winner">
-            <div class="rc-top">
-              <div class="rc-broker">XTB — SafetyPay</div>
-              <div class="rc-tag best">Sin ISD en este monto ✓</div>
-            </div>
-            <div class="rc-rows">
-              <div class="rc-row"><span class="lbl">Fee visible al usuario</span><span class="val good">$0.00</span></div>
-              <div class="rc-row"><span class="lbl">ISD — dentro del límite de $1,446/quincena</span><span class="val good">$0.00</span></div>
-            </div>
-            <div class="rc-total">
-              <div><div class="rt-label">Costo total de entrada</div><div class="rt-pct">0.00% del capital</div></div>
-              <div class="rt-val">$0.00</div>
-            </div>
-            <div class="isd-deferred">
-              <strong>⚠ Nota sobre documentación</strong><br>
-              El ISD adeudado es $0 pero el banco no genera registro de wire SWIFT ni declaración de transacción exenta. Riesgo monetario: ninguno en este monto. Riesgo documental: bajo pero presente. Mantén registro personal de cada transferencia (fecha, monto, quincena).
-            </div>
-          </div>`;
-        verdictHTML = `<div class="verdict"><strong>En este monto SafetyPay no genera ISD.</strong> Estás dentro del límite de exención de $1,446 por quincena — no debes nada al SRI.<br><br>El límite se reinicia en cada quincena (1–15 y 16–fin de mes). No hay tope anual — puedes invertir <strong>cualquier monto total</strong> con $0 de ISD siempre que cada transferencia sea ≤ $1,446 en quincenas distintas. La calculadora te muestra el plan para montos mayores.</div>`;
-
-      } else if (amount <= 2892) {
-        // SPLIT ZONE: $1,446 < amount ≤ $2,892
-        const split1 = Math.min(1446, Math.ceil(amount / 2));
-        const split2 = amount - split1;
-        cardsHTML = `
-          <div class="result-card caution-card">
-            <div class="rc-top">
-              <div class="rc-broker">XTB — SafetyPay</div>
-              <div class="rc-tag caution">⚠ Divide en 2 quincenas</div>
-            </div>
-            <div class="rc-rows">
-              <div class="rc-row"><span class="lbl">Fee visible</span><span class="val good">$0.00</span></div>
-              <div class="rc-row"><span class="lbl">ISD si envías todo en 1 quincena</span><span class="val danger">${fmt(isd)} adeudados</span></div>
-              <div class="rc-row"><span class="lbl">ISD si divides en 2 quincenas</span><span class="val good">$0.00</span></div>
-            </div>
-            <div class="rc-total">
-              <div><div class="rt-label">Costo si divides correctamente</div><div class="rt-pct">0.00% del capital</div></div>
-              <div class="rt-val">$0.00</div>
-            </div>
-            <div class="isd-deferred">
-              <strong>✓ Solución: divide en dos quincenas</strong><br>
-              Envía ${fmt(split1)} entre los días <strong>1–15</strong> y ${fmt(split2)} entre los días <strong>16–fin de mes</strong>. Cada quincena tiene su propia exención de $1,446. Resultado: $0 de ISD.
-            </div>
-          </div>`;
-        verdictHTML = `<div class="verdict"><strong>Este monto genera ISD (${fmt(isd)}) si lo envías en una sola quincena — pero se puede evitar completamente.</strong><br><br>Divide: ${fmt(split1)} en quincena 1 (días 1–15) y ${fmt(split2)} en quincena 2 (días 16–fin de mes). El límite de $1,446 se reinicia en cada ventana. ISD resultante: $0.00.</div>`;
-
-      } else {
-        // MULTI-FORTNIGHT: amount > $2,892 — spread across N fortnights, $0 ISD
-        const fortnightsNeeded = Math.ceil(amount / 1446);
-        const monthsNeeded     = Math.ceil(fortnightsNeeded / 2);
-        const transferAmt      = (amount / fortnightsNeeded).toFixed(2);
-        let scheduleRows = '';
-        for (let i = 1; i <= fortnightsNeeded; i++) {
-          const isFirstHalf = (i % 2 !== 0);
-          const period = isFirstHalf ? `Quincena ${i} · días 1–15` : `Quincena ${i} · días 16–fin`;
-          scheduleRows += `<div class="rc-row"><span class="lbl">${period}</span><span class="val good">≤ ${fmt(parseFloat(transferAmt))}</span></div>`;
-        }
-        cardsHTML = `
-          <div class="result-card winner">
-            <div class="rc-top">
-              <div class="rc-broker">XTB — SafetyPay</div>
-              <div class="rc-tag best">$0 ISD — distribuir en ${fortnightsNeeded} quincenas ✓</div>
-            </div>
-            <div class="rc-rows">
-              <div class="rc-row"><span class="lbl">Fee visible al usuario</span><span class="val good">$0.00</span></div>
-              <div class="rc-row"><span class="lbl">ISD si distribuyes correctamente</span><span class="val good">$0.00</span></div>
-              <div class="rc-row"><span class="lbl">Quincenas necesarias</span><span class="val">${fortnightsNeeded} quincenas (~${monthsNeeded} ${monthsNeeded === 1 ? 'mes' : 'meses'})</span></div>
-            </div>
-            <div class="rc-total">
-              <div><div class="rt-label">Costo total de entrada</div><div class="rt-pct">0.00% del capital</div></div>
-              <div class="rt-val">$0.00</div>
-            </div>
-            <div class="isd-deferred">
-              <strong>✓ Plan de transferencias — cada una ≤ $1,446</strong><br>
-              ${scheduleRows}
-              <div style="margin-top:8px;font-size:11px;">Cada transferencia ≤ $1,446 queda dentro de la exención. ISD = $0. Si necesitas invertir todo de inmediato, usa IBKR wire o XTB tarjeta.</div>
-            </div>
-          </div>
-          <div class="result-card danger-card" style="margin-top:8px;">
-            <div class="rc-top">
-              <div class="rc-broker" style="font-size:13px;">⚠ Si envías ${fmt(amount)} en una sola transacción</div>
-              <div class="rc-tag risk">Riesgo SRI</div>
-            </div>
-            <div class="rc-rows">
-              <div class="rc-row"><span class="lbl">ISD adeudado (5% sobre exceso de $1,446)</span><span class="val danger">${fmt(isd)}</span></div>
-              <div class="rc-row"><span class="lbl">Recargo 20% si el SRI determina el ISD (art. 90 Código Tributario)</span><span class="val danger">${fmt(penalty)}</span></div>
-              <div class="rc-row"><span class="lbl">Multa por declarar tarde: 3% mensual, tope 100% del ISD</span><span class="val danger">hasta ${fmt(isd)} adicionales</span></div>
-              <div class="rc-row"><span class="lbl">Intereses de mora (~8.8%/año: tasa activa ref. BCE 6.79% × 1.3)</span><span class="val danger">+${fmt(interest)}/año</span></div>
-            </div>
-            <div class="rc-total">
-              <div><div class="rt-label">Pasivo estimado si el SRI lo determina</div><div class="rt-pct">ISD + recargo 20% + 1 año de intereses (sin la multa por declarar tarde)</div></div>
-              <div class="rt-val">${fmt(worst)}+</div>
-            </div>
-          </div>`;
-        const ibkrAlt = wireFee(amount) + isdCalc(amount);
-        verdictHTML = `<div class="verdict"><strong>Con SafetyPay puedes invertir ${fmt(amount)} con $0 de ISD — distribuido en ${fortnightsNeeded} quincenas (~${monthsNeeded} ${monthsNeeded === 1 ? 'mes' : 'meses'}).</strong><br><br>Envía ≤ ${fmt(parseFloat(transferAmt))} por quincena. Según el SRI, la exención de $1,446 se aplica por período quincenal (del 1 al 15 y del 16 al fin de mes).<br><br><strong>⚠ Advertencia:</strong> Los usuarios de XTB que depositan por SafetyPay reportan costo cero (SafetyPay no cobra ni retiene ISD). SafetyPay pertenece a Paysafe (NYSE: PSFE), una empresa cotizada, y el SRI ya hizo controles retroactivos del ISD (mayo 2025, consumos con tarjeta de 2022–2023). Si envías el monto completo en una sola transacción en lugar de seguir el plan, el ISD sobre el exceso sigue siendo tuyo: el SRI puede determinarlo después, con recargo del 20% e intereses de mora.<br><br>Si necesitas los fondos invertidos esta semana: IBKR wire cuesta ${fmt(ibkrAlt)} (ISD declarado y pagado). Esa es la comparación real.</div>`;
-      }
-    }
-
-    if (broker === 'xtb') {
-      verdictHTML = '<div class="caution-note" style="margin-bottom:10px;"><strong>Recuerda:</strong> XTB ya no acepta clientes nuevos de Ecuador. Este cálculo aplica solo a cuentas XTB que ya existen.</div>' + verdictHTML;
-    }
-    document.getElementById('result-cards').innerHTML = cardsHTML;
-    document.getElementById('verdict-box').innerHTML  = verdictHTML;
-    document.getElementById('results').classList.add('visible');
-    document.getElementById('div1').style.display = 'block';
-    document.getElementById('cta').style.display  = 'block';
-    setTimeout(() => document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
-  }
-
-  async function handleSubmit() {
-    const email = document.getElementById('email-input').value.trim();
-    if (!email || !email.includes('@')) {
-      document.getElementById('email-input').style.borderColor = 'var(--red)';
-      return;
-    }
-
-    // Submit to Kit
-    try {
-      await fetch('https://app.kit.com/forms/9355445/subscriptions', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json; charset=utf-8' },
-        body: JSON.stringify({ email_address: email }),
-      });
-    } catch (e) {
-      // Silent fail — show success regardless to avoid blocking UX
-    }
-
-    document.getElementById('form-state').style.display = 'none';
-    document.getElementById('success-state').classList.add('visible');
-  }
-
-  // Init — show IBKR method field on load
-  document.getElementById('ibkr-method-field').classList.add('visible');
+(function(){
+var $=function(i){return document.getElementById(i)};
+if(new Date()>=new Date(2027,0,1))$('until').hidden=true;
+var m=function(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})};
+var cmp=function(d){return m(Math.abs(d))+(d>=0?' menos':' más')};
+function calc(){
+  var a=Math.max(0,Number($('monto').value)||0), r=Number($('p2p').value), ex=1500, ok=a>=100;
+  var fee=a<=1000?56.97:a<=5000?76.31:a<=10000?97.96:115;
+  var isd=Math.max(0,(a-ex)*0.05), wire=fee+isd, p=a*r/100;
+  var zh=Math.max(1,Math.min(a,5000)*0.0035+Math.max(0,Math.min(a,20000)-5000)*0.002+Math.max(0,a-20000)*0.001);
+  var usdc=p+zh+0.12, diff=wire-usdc;
+  var set=function(id,v){$(id).textContent=ok?v:'—'};
+  set('wire-total',m(wire));set('usdc-total',m(usdc));set('fee',m(fee));set('isd',m(isd));set('p2p-cost',m(p));set('zh',m(zh));set('usdc-isd',m(usdc+isd));
+  $('wire-pct').textContent=ok?(wire/a*100).toFixed(2)+'% de tu monto':'';
+  $('usdc-pct').textContent=ok?(usdc/a*100).toFixed(2)+'% de tu monto':'';
+  $('ex2').textContent='$'+ex.toLocaleString('en-US');
+  $('exempt').textContent='$'+ex.toLocaleString('en-US');
+  $('p2p-lbl').textContent=r.toFixed(2)+'%';
+  $('verdict').textContent=ok?'Con '+m(a)+', USDC cuesta '+cmp(diff)+' que el wire si no se aplica ISD.'+(isd>0?' Si se aplica, cuesta '+cmp(diff-isd)+'.':''):'Escribe un monto de al menos $100.';
+  $('over').hidden=a<=25000;
+  document.querySelectorAll('#quick .chip').forEach(function(b){b.setAttribute('aria-pressed',String(Number(b.dataset.v)===a))});
+}
+$('monto').addEventListener('input',calc);$('p2p').addEventListener('input',calc);
+$('quick').addEventListener('click',function(e){var b=e.target.closest('.chip');if(b){$('monto').value=b.dataset.v;calc();}});
+calc();
+$('kit').addEventListener('submit',async function(e){
+  e.preventDefault();
+  var email=$('email').value.trim(), msg=$('msg'), btn=this.querySelector('button');
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg.textContent='Escribe un correo válido.';$('email').focus();return;}
+  btn.disabled=true;msg.textContent='Enviando…';
+  var f=this, fd=new FormData(); fd.append('email_address',email);
+  try{
+    var res=await fetch('https://app.kit.com/forms/9355445/subscriptions',{method:'POST',body:fd,headers:{Accept:'application/json'}});
+    var d=await res.json();
+    if(d&&d.status==='success'){f.hidden=true;msg.textContent='Listo. Revisa tu correo y confirma para recibir la guía. Si no llega, mira en Spam o Promociones.';}
+    else if(d&&d.status==='quarantined'&&d.url){window.location.href=d.url;}
+    else throw new Error('kit');
+  }catch(err){btn.disabled=false;msg.textContent='No pudimos registrar ese correo. Revísalo e inténtalo de nuevo.';}
+});
+})();
 </script>
 </body>
 </html>
